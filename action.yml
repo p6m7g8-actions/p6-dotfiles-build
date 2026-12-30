@@ -55,7 +55,7 @@ runs:
         mod=$(echo "$GITHUB_REPOSITORY" | awk -F/ '{n=$2; sub(/^p6df-/, "", n); print n}')
         if [ "${DEPS_OPTIONAL}" = "true" ]; then
           zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod" ||
-            echo "::warning title=ModuleDeps::Could not clone every ModuleDeps repo for ${mod}; continuing because deps_optional is true."
+            echo "::warning title=ModuleDeps::ModuleDeps step failed for ${mod} (a dependency clone or the p6common bootstrap); continuing because deps_optional is true."
         else
           zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod"
         fi

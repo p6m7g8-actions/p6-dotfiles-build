@@ -14,7 +14,9 @@
 
 For a private module whose `ModuleDeps` include private repos that
 `GITHUB_TOKEN` cannot read, set `deps_optional: "true"` so a failed
-dependency clone warns instead of failing the build:
+dependency clone warns instead of failing the build.
+If the module's `t/` tests need those dependencies, also set `test: "false"`,
+since the Test step runs against whatever was cloned.
 
 ```yaml
       - name: Build
