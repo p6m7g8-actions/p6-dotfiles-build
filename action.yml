@@ -18,6 +18,10 @@ inputs:
     description: "Run t/ tests (true/false)"
     required: false
     default: "true"
+  deps_optional:
+    description: "Warn instead of fail when a ModuleDeps repo cannot be cloned (true/false). For private modules whose deps GITHUB_TOKEN cannot read."
+    required: false
+    default: "false"
 
 runs:
   using: "composite"
@@ -44,10 +48,17 @@ runs:
 
     - name: Dependant Repositories
       shell: bash
+      env:
+        DEPS_OPTIONAL: ${{ inputs.deps_optional }}
       run: |
         set -x
         mod=$(echo "$GITHUB_REPOSITORY" | awk -F/ '{n=$2; sub(/^p6df-/, "", n); print n}')
-        zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod"
+        if [ "${DEPS_OPTIONAL}" = "true" ]; then
+          zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod" ||
+            echo "::warning title=ModuleDeps::Could not clone every ModuleDeps repo for ${mod}; continuing because deps_optional is true."
+        else
+          zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod"
+        fi
         set +x
 
     - name: Test

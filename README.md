@@ -11,3 +11,15 @@
         with:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+For a private module whose `ModuleDeps` include private repos that
+`GITHUB_TOKEN` cannot read, set `deps_optional: "true"` so a failed
+dependency clone warns instead of failing the build:
+
+```yaml
+      - name: Build
+        uses: p6m7g8-actions/p6df-build@main
+        with:
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+          deps_optional: "true"
+```
