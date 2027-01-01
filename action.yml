@@ -51,7 +51,6 @@ runs:
       env:
         DEPS_OPTIONAL: ${{ inputs.deps_optional }}
       run: |
-        set -x
         mod=$(echo "$GITHUB_REPOSITORY" | awk -F/ '{n=$2; sub(/^p6df-/, "", n); print n}')
         # Same as p6common's p6df::modules::p6common::gha::ModuleDeps except
         # for the clone path. p6m7g8-dotfiles repos still land in ./<repo>,
@@ -78,7 +77,6 @@ runs:
         else
           zsh -c "$deps_clone" zsh "$mod"
         fi
-        set +x
 
     - name: Test
       if: ${{ inputs.test == 'true' }}
