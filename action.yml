@@ -19,7 +19,7 @@ inputs:
     required: false
     default: "true"
   deps_optional:
-    description: "Warn instead of fail when a ModuleDeps repo cannot be cloned (true/false). For private modules whose deps GITHUB_TOKEN cannot read."
+    description: "Warn instead of fail when a module dependency repo cannot be cloned (true/false). For private modules whose deps GITHUB_TOKEN cannot read."
     required: false
     default: "false"
 
