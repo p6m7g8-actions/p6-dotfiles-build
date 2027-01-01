@@ -55,3 +55,14 @@ jobs:
         uses: p6m7g8-actions/p6-gh-pr-title-lint@main
         with:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
+
+  credential_check_tests:
+    name: credential check tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: p6m7g8-actions/gh-repo-checkout@main
+      - name: Test under dash
+        run: CHECK_SH=dash dash test/credential-names-check.test.sh
+      - name: Test under bash
+        run: CHECK_SH=bash bash test/credential-names-check.test.sh
