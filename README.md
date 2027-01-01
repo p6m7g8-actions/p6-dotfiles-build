@@ -30,3 +30,25 @@ since the Test step runs against whatever was cloned.
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           deps_optional: "true"
 ```
+
+## Credential file name check
+
+After checkout, the action lists the module's tracked files and its untracked,
+non-ignored files and flags credential-like **names** (paths only, file contents
+are never read or printed): basename `credentials*`, `*.tfrc.json`, `auth.json`,
+`oauth_creds.json`, `id_*`, `*.pem`, `.npmrc`, or any path with a `cli/cache/`
+segment. Cloned dependencies are separate git repos and are not inspected.
+
+The `credential_check` input selects the mode:
+
+- `warn` (default): print `::warning file=...::` annotations, never fail.
+- `enforce`: print `::error file=...::` annotations and fail the build on a match.
+- `off`: skip the check.
+
+```yaml
+      - name: Build
+        uses: p6m7g8-actions/p6-dotfiles-build@main
+        with:
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+          credential_check: warn
+```

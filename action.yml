@@ -22,12 +22,22 @@ inputs:
     description: "Warn instead of fail when a module dependency repo cannot be cloned (true/false). For private modules whose deps GITHUB_TOKEN cannot read."
     required: false
     default: "false"
+  credential_check:
+    description: "Flag credential-like file names in the module repo (warn/enforce/off). warn annotates and never fails; enforce fails the build on a match."
+    required: false
+    default: "warn"
 
 runs:
   using: "composite"
   steps:
     - name: Checkout code
       uses: p6m7g8-actions/gh-repo-checkout@main
+
+    - name: Credential file name check
+      shell: bash
+      env:
+        CREDENTIAL_CHECK: ${{ inputs.credential_check }}
+      run: sh "${{ github.action_path }}/bin/credential-names-check.sh" "$CREDENTIAL_CHECK"
 
     - name: Install zsh & time
       shell: bash
