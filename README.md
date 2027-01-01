@@ -52,3 +52,31 @@ The `credential_check` input selects the mode:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           credential_check: warn
 ```
+
+### Accepting reviewed hits: `.credential-check-allow`
+
+The default `warn` mode flags template files that only hold placeholder values
+(for example a template `auth.json`). To accept such a file on purpose, commit a
+`.credential-check-allow` file at the root of the repo being checked. Each entry
+is a path glob and a required reason:
+
+```text
+# <path glob>  # <reason>
+tmpl/example/auth.json  # template with placeholder values, no real credentials
+fixtures/*.pem  # test keys generated for the unit tests
+```
+
+- The glob is matched as a shell `case` pattern against the full repo-relative
+  path, so `*` also matches across `/`.
+- The reason after `#` is required and must not be empty.
+- Blank lines and lines that start with `#` are ignored.
+- A match prints `::notice file=<path>::` with the reason and is not counted.
+- A malformed entry (no reason) is ignored and reported with its line number as
+  a `::warning` (`warn`) or `::error` (`enforce`, which also fails the build).
+- No allow file means no change in behavior. `off` ignores the file.
+
+## Tests
+
+`sh test/credential-names-check.test.sh` builds temporary git repos and checks
+the output and exit codes of `bin/credential-names-check.sh`. Set `CHECK_SH` to
+pick the shell that runs the script under test (for example `CHECK_SH=dash`).
