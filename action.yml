@@ -52,8 +52,7 @@ runs:
         DEPS_OPTIONAL: ${{ inputs.deps_optional }}
       run: |
         mod=$(echo "$GITHUB_REPOSITORY" | awk -F/ '{n=$2; sub(/^p6df-/, "", n); print n}')
-        # Same as p6common's p6df::modules::p6common::gha::ModuleDeps except
-        # for the clone path. p6m7g8-dotfiles repos still land in ./<repo>,
+        # Clone each module dependency. p6m7g8-dotfiles repos land in ./<repo>,
         # the layout that P6_DFZ_SRC_P6M7G8_DOTFILES_DIR=. resolves. Any other
         # owner lands in ./<owner>/<repo>, as under $P6_DFZ_SRC_DIR locally,
         # so two deps that share a repo name no longer collide.

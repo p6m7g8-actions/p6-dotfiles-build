@@ -1,13 +1,13 @@
-# p6m7g8-actions/p6df-build
+# p6m7g8-actions/p6-dotfiles-build
 
-- [p6m7g8-actions/p6df-build](#p6m7g8-actionsp6df-build)
+- [p6m7g8-actions/p6-dotfiles-build](#p6m7g8-actionsp6-dotfiles-build)
   - [Usage](#usage)
 
 ## Usage
 
 ```yaml
       - name: Build
-        uses: p6m7g8-actions/p6df-build@main
+        uses: p6m7g8-actions/p6-dotfiles-build@main
         with:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -25,7 +25,7 @@ since the Test step runs against whatever was cloned.
 
 ```yaml
       - name: Build
-        uses: p6m7g8-actions/p6df-build@main
+        uses: p6m7g8-actions/p6-dotfiles-build@main
         with:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           deps_optional: "true"
