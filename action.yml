@@ -53,11 +53,30 @@ runs:
       run: |
         set -x
         mod=$(echo "$GITHUB_REPOSITORY" | awk -F/ '{n=$2; sub(/^p6df-/, "", n); print n}')
+        # Same as p6common's p6df::modules::p6common::gha::ModuleDeps except
+        # for the clone path. p6m7g8-dotfiles repos still land in ./<repo>,
+        # the layout that P6_DFZ_SRC_P6M7G8_DOTFILES_DIR=. resolves. Any other
+        # owner lands in ./<owner>/<repo>, as under $P6_DFZ_SRC_DIR locally,
+        # so two deps that share a repo name no longer collide.
+        deps_clone='
+          . ./p6common/init.zsh
+          module=$1
+          # p6df-core obviously has no deps other than p6common
+          [ x"$module" = x"core" ] && exit 0
+          . ./init.zsh
+          p6df::modules::${module}::deps
+          for repo in $(for dep in $ModuleDeps; do echo ${dep%%:*}; done | sort -u | grep -v p6common); do
+            case $repo in
+              p6m7g8-dotfiles/*) git clone https://github.com/$repo ;;
+              *) git clone https://github.com/$repo $repo ;;
+            esac
+          done
+        '
         if [ "${DEPS_OPTIONAL}" = "true" ]; then
-          zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod" ||
+          zsh -c "$deps_clone" zsh "$mod" ||
             echo "::warning title=ModuleDeps::ModuleDeps step failed for ${mod} (a dependency clone or the p6common bootstrap); continuing because deps_optional is true."
         else
-          zsh -c ". ./p6common/init.zsh; p6df::modules::p6common::gha::ModuleDeps $mod"
+          zsh -c "$deps_clone" zsh "$mod"
         fi
         set +x
 
